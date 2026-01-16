@@ -1,0 +1,5 @@
+D:\pnlk2\pnlk_AutoCADTextSearch\AutoCADTextSearch\AutoCADTextSearch\obj\Debug\net6.0-windows\AutoCADTextSearch.csproj.AssemblyReference.cache
+D:\pnlk2\pnlk_AutoCADTextSearch\AutoCADTextSearch\AutoCADTextSearch\obj\Debug\net6.0-windows\MainWindow.g.cs
+D:\pnlk2\pnlk_AutoCADTextSearch\AutoCADTextSearch\AutoCADTextSearch\obj\Debug\net6.0-windows\App.g.cs
+D:\pnlk2\pnlk_AutoCADTextSearch\AutoCADTextSearch\AutoCADTextSearch\obj\Debug\net6.0-windows\AutoCADTextSearch_MarkupCompile.cache
+D:\pnlk2\pnlk_AutoCADTextSearch\AutoCADTextSearch\AutoCADTextSearch\obj\Debug\net6.0-windows\AutoCADTextSearch_MarkupCompile.lref

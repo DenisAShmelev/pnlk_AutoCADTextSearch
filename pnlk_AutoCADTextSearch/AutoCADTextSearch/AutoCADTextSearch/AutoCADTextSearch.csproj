@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- AutoCAD .NET API references -->
+    <!-- В реальном проекте нужно добавить ссылки на AutoCAD API -->
+    <!-- Для тестирования используем заглушки -->
+  </ItemGroup>
+
+</Project>

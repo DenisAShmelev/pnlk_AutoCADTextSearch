@@ -1,0 +1,149 @@
+<Window x:Class="AutoCADTextSearch.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AutoCADTextSearch"
+        mc:Ignorable="d"
+        Title="AutoCAD Text Search Tool" 
+        Height="600" 
+        Width="800"
+        WindowStartupLocation="CenterScreen">
+    
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+        
+        <Style TargetType="TextBlock">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        
+        <!-- DataTemplate для отображения результатов -->
+        <DataTemplate x:Key="SearchResultTemplate">
+            <Border BorderBrush="#CCCCCC" BorderThickness="0,0,0,1" Padding="5">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBlock Grid.Column="0" 
+                              Text="{Binding TextType}" 
+                              FontWeight="Bold"
+                              Foreground="#007ACC"
+                              Width="100"/>
+                    
+                    <TextBlock Grid.Column="1" 
+                              Text="{Binding TextContent}"
+                              TextWrapping="Wrap"/>
+                    
+                    <TextBlock Grid.Column="2" 
+                              Text="{Binding Position}"
+                              Foreground="#666666"
+                              Width="150"/>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#2E2E2E" Padding="10">
+            <TextBlock Text="AutoCAD Text Search Tool" 
+                      Foreground="White" 
+                      FontSize="20" 
+                      FontWeight="Bold"
+                      HorizontalAlignment="Center"/>
+        </Border>
+        
+        <!-- Search Panel -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" BorderThickness="0,0,0,1" Padding="10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBlock Grid.Column="0" 
+                          Text="Search Text:" 
+                          FontWeight="Bold"
+                          FontSize="14"/>
+                
+                <TextBox Grid.Column="1" 
+                        x:Name="SearchTextBox" 
+                        FontSize="14"
+                        TextChanged="SearchTextBox_TextChanged"/>
+                
+                <Button Grid.Column="2" 
+                       x:Name="SearchButton" 
+                       Content="🔍 Search" 
+                       Click="SearchButton_Click"
+                       Background="#007ACC"
+                       Foreground="White"
+                       IsEnabled="False"/>
+                
+                <Button Grid.Column="3" 
+                       x:Name="ClearButton" 
+                       Content="🗑️ Clear" 
+                       Click="ClearButton_Click"
+                       Background="#D9534F"
+                       Foreground="White"/>
+            </Grid>
+        </Border>
+        
+        <!-- Search Results -->
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            
+            <Border Grid.Row="0" Background="#F5F5F5" Padding="10,5">
+                <Grid>
+                    <TextBlock x:Name="ResultsCountText" 
+                              Text="Results: 0"
+                              FontWeight="Bold"/>
+                </Grid>
+            </Border>
+            
+            <ListBox Grid.Row="1" 
+                    x:Name="ResultsListBox"
+                    ItemTemplate="{StaticResource SearchResultTemplate}"
+                    ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Padding" Value="0"/>
+                        <Setter Property="Margin" Value="0"/>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+            </ListBox>
+        </Grid>
+        
+        <!-- Status Bar -->
+        <Border Grid.Row="3" Background="#F0F0F0" Padding="10">
+            <TextBlock x:Name="StatusText" 
+                      Text="Ready"
+                      Foreground="#666666"/>
+        </Border>
+    </Grid>
+</Window>
