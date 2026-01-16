@@ -562,3 +562,8 @@ namespace AutoCADTextSearchConsole
 - .NET 6.0 SDK или выше
 - Расширение C# для VS Code
 - Расширение WPF для VS Code (опционально)
+
+
+
+
+<img width="858" height="1050" alt="изображение" src="https://github.com/user-attachments/assets/7cbc7b2e-410e-4478-bddb-e6b19abdea41" />
